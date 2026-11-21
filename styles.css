@@ -67,7 +67,9 @@
   --t-base: 280ms cubic-bezier(.2,.7,.3,1);
 }
 
-html { scroll-behavior: smooth; }
+/* Offset anchor jumps AND keyboard focus below the sticky top bar (WCAG 2.4.11). */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (max-width: 820px) { html { scroll-padding-top: 124px; } } /* two-row top bar */
 
 body {
   font-family: var(--sans);
@@ -297,9 +299,7 @@ img { display: block; max-width: 100%; }
 /* ----- Section primitives ---------------------------------------- */
 section {
   padding-top: var(--density-section);
-  scroll-margin-top: 80px;
 }
-@media (max-width: 820px) { section { scroll-margin-top: 124px; } } /* two-row top bar */
 
 .section-head {
   display: grid;
