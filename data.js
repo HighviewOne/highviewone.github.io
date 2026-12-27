@@ -59,7 +59,6 @@ const ARC_NODES = [{
 const PROJECTS = [{
   id: "directv-fleet",
   featured: true,
-  index: "01",
   title: "1,000-server VOD & Streaming fleet",
   summary: "At DirecTV, owned the operational infrastructure that delivered Video on Demand and streaming to 21M+ subscribers. Built Bash/Python automation, migrated workloads to AWS / Docker / Kubernetes, and used ActiveMQ queuing to scale ingest. Auto-remediation against performance metrics measurably reduced downtime.",
   tags: ["AWS", "Kubernetes", "Docker", "Python", "ActiveMQ", "SRE"],
@@ -391,4 +390,4 @@ Object.assign(window, {
   DOCUMENTS,
   ROTATOR
 });
-window.BUILD_DATE = "November 2026";
+window.BUILD_DATE = "December 2026";
