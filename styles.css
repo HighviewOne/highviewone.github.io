@@ -517,7 +517,8 @@ section {
   border-color: var(--line-strong);
   background: var(--bg-2);
 }
-.proj-card.hidden { display: none; }
+/* .proj-grid prefix so this beats .proj-card.has-image, which also sets display. */
+.proj-grid .proj-card.hidden { display: none; }
 
 /* Card with a photo: portrait image in a right-hand column, text on the left. */
 .proj-card.has-image {
