@@ -6,10 +6,10 @@ const ARC_NODES = [{
   short: "NASA / JPL",
   company: "Allied Signal · NASA Deep Space Network",
   role: "Computer Technician",
-  span: "1996 — 1997",
+  span: "1996 – 1997",
   loc: "Pasadena, CA",
   headline: "Maintained ground systems for the spacecraft that talk to other planets.",
-  summary: "Started my career on NASA's Deep Space Network — the same antenna network that ran Voyager, Cassini, and the Mars rovers. Learned that reliability is not an opinion.",
+  summary: "Started my career on NASA's Deep Space Network, the same antenna network that ran Voyager, Cassini, and the Mars rovers. Learned that reliability is not an opinion.",
   bullets: ["Maintained workstations and computer systems supporting DSN operations", "Earned NASA/JPL certifications: hand soldering, wire wrap, ESD awareness", "Foundation in test discipline and safety-critical workflow"]
 }, {
   id: "ir",
@@ -17,10 +17,10 @@ const ARC_NODES = [{
   short: "Int'l Rectifier",
   company: "International Rectifier / Infineon",
   role: "Engineering Technician → Device Engineer",
-  span: "2000 — 2012 · 12 yrs",
+  span: "2000 – 2012 · 12 yrs",
   loc: "El Segundo, CA",
   headline: "12 years validating power semiconductors that ship in millions of devices.",
-  summary: "Worked the bench and the data — performance characterization, failure analysis, validating MOSFETs / IGBTs / DirectFET / GaN. Designed test stations from scratch.",
+  summary: "Worked the bench and the data: performance characterization, failure analysis, validating MOSFETs / IGBTs / DirectFET / GaN. Designed test stations from scratch.",
   bullets: ["Validated DirectFET technology for improved thermal performance", "Evaluated GaN platform for next-generation power semiconductors", "Designed specialized test stations for product validation", "Supervised second-shift operations & failure analysis"]
 }, {
   id: "directv",
@@ -28,10 +28,10 @@ const ARC_NODES = [{
   short: "DirecTV",
   company: "DirecTV (AT&T)",
   role: "STB Hardware → SRE",
-  span: "2012 — 2025 · 13 yrs",
+  span: "2012 – 2025 · 13 yrs",
   loc: "El Segundo, CA",
   headline: "Ran the infrastructure delivering VOD & streaming to 21M subscribers.",
-  summary: "Started in STB hardware, moved up through Application Engineering, Production Engineering, and finally SRE — owning a 1,000+ server fleet.",
+  summary: "Started in STB hardware, moved up through Application Engineering, Production Engineering, and finally SRE, where I owned a 1,000+ server fleet.",
   bullets: ["Managed 1,000+ server fleet for VOD and Streaming services", "Cloud migration: AWS, Docker, Kubernetes", "Built Bash/Python automation reducing downtime via metric-driven response", "Led encryption & smart-card upgrades for 21M subscribers (AT&T merger)", "ActiveMQ queuing for scale; performance auto-remediation"]
 }, {
   id: "leidos",
@@ -39,7 +39,7 @@ const ARC_NODES = [{
   short: "Leidos / FAA",
   company: "Leidos (FAA Western Service Area)",
   role: "Electronics Engineer",
-  span: "Dec 2025 — Present",
+  span: "Dec 2025 – Present",
   loc: "El Segundo, CA",
   headline: "Currently: modernizing the National Airspace System.",
   summary: "Engineering support to the FAA Los Angeles Communications Engineering Center on the Legacy Infrastructure Future Technologies (LIFT) program.",
@@ -50,11 +50,11 @@ const ARC_NODES = [{
   short: "Active",
   company: "Continuous learning",
   role: "Data & ML Engineering",
-  span: "2025 — ongoing",
+  span: "2025 – ongoing",
   loc: "Remote / cohort",
   headline: "Closing the loop: from reliability engineer to ML-aware infrastructure.",
   summary: "Active learner: ML Zoomcamp 2025, AI Dev Tools Zoomcamp 2025, AI Hero crash course, Data Engineering Zoomcamp 2026 (completed).",
-  bullets: ["ML Zoomcamp 2025 — deep learning, serverless, K8s for ML (Passed)", "AI Dev Tools Zoomcamp 2025 — MCP, end-to-end agents", "Peer reviewer for ML Zoomcamp & AI Dev Tools Zoomcamp", "Data Engineering Zoomcamp 2026 — Docker, PostgreSQL, dbt, Spark, Kafka, Terraform (Passed)"]
+  bullets: ["ML Zoomcamp 2025: deep learning, serverless, K8s for ML (Passed)", "AI Dev Tools Zoomcamp 2025: MCP, end-to-end agents", "Peer reviewer for ML Zoomcamp & AI Dev Tools Zoomcamp", "Data Engineering Zoomcamp 2026: Docker, PostgreSQL, dbt, Spark, Kafka, Terraform (Passed)"]
 }];
 const PROJECTS = [{
   id: "directv-fleet",
@@ -69,7 +69,7 @@ const PROJECTS = [{
   }]
 }, {
   id: "nod-tracker",
-  title: "SoCal NOD Tracker — Foreclosure Early-Warning Pipeline",
+  title: "SoCal NOD Tracker: Foreclosure Early-Warning Pipeline",
   summary: "Data Engineering Zoomcamp 2026 capstone: daily Notice of Default filings from 6 Southern California counties land in a GCS data lake, load into partitioned BigQuery tables, get modeled with dbt, and surface in a Looker Studio dashboard. Infrastructure in Terraform; runs every weekday.",
   tags: ["GCP", "BigQuery", "dbt", "Terraform", "Kestra", "Python"],
   domains: ["ml", "cloud"],
@@ -143,7 +143,7 @@ const PROJECTS = [{
   }]
 }, {
   id: "admedia",
-  title: "AdMedia, LLC — Capstone Business Plan",
+  title: "AdMedia, LLC: Capstone Business Plan",
   summary: "MBA capstone: full business plan for a video-display advertising network deployed at Sonic Drive-In franchises. Marketing, financial projections, operations, rollout. Keller GM600.",
   tags: ["Business Plan", "Strategy", "MBA"],
   domains: ["other"],
@@ -331,15 +331,15 @@ const CERTS = [{
   img: "assets/certificates/thumbs/MCP Certificate.webp",
   href: "assets/certificates/MCP Certificate.jpg"
 }, {
-  label: "NASA JPL — ESD Awareness",
+  label: "NASA JPL: ESD Awareness",
   img: "assets/certificates/thumbs/NASA JPL ESD Awareness Certificate.webp",
   href: "assets/certificates/NASA JPL ESD Awareness Certificate.jpg"
 }, {
-  label: "NASA JPL — Hand Soldering",
+  label: "NASA JPL: Hand Soldering",
   img: "assets/certificates/thumbs/NASA JPL Hand Soldering Certificate.webp",
   href: "assets/certificates/NASA JPL Hand Soldering Certificate.jpg"
 }, {
-  label: "NASA JPL — Wire Wrap",
+  label: "NASA JPL: Wire Wrap",
   img: "assets/certificates/thumbs/NASA JPL Wire Wrap Certificate.webp",
   href: "assets/certificates/NASA JPL Wire Wrap Certificate.jpg"
 }, {
@@ -351,7 +351,7 @@ const CERTS = [{
   img: "assets/certificates/thumbs/IRF Measurement System Analysis.webp",
   href: "assets/certificates/IRF Measurement System Analysis.jpg"
 }, {
-  label: "ATI — A+ / MCSE / CCNA",
+  label: "ATI: A+ / MCSE / CCNA",
   img: "assets/certificates/thumbs/ATI A+ MCSE CCNA.webp",
   href: "assets/certificates/ATI A+ MCSE CCNA.jpg"
 }, {
@@ -375,7 +375,7 @@ const DOCUMENTS = [{
   label: "Resume (PDF)",
   href: "assets/documents/Michael_Altamirano_Resume.pdf"
 }, {
-  label: "Letter of Recommendation — M Ahsan",
+  label: "Letter of Recommendation from M Ahsan",
   href: "assets/documents/Letter of Recommendation from M Ahsan.pdf"
 }];
 const ROTATOR = ["systems", "reliability", "platforms", "infrastructure", "ML systems"];
