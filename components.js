@@ -2,12 +2,8 @@
 const {
   useState,
   useEffect,
-  useRef,
   useMemo
 } = React;
-
-// useLayoutEffect in the browser; plain useEffect during build.js pre-rendering (no document).
-const useClientLayoutEffect = typeof document !== "undefined" ? React.useLayoutEffect : React.useEffect;
 const prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ----- Icons ----------------------------------------------------- */
@@ -233,51 +229,6 @@ function Rotator({
   }, text || " ");
 }
 
-/* ----- Counter --------------------------------------------------- */
-function Counter({
-  to,
-  suffix,
-  duration = 1400
-}) {
-  // Starts at the final value so the pre-rendered HTML (and no-JS visitors) show
-  // the real number; the client resets to 0 before first paint and counts up.
-  const [n, setN] = useState(to);
-  const ref = useRef(null);
-  const fired = useRef(false);
-  useClientLayoutEffect(() => {
-    if (!prefersReducedMotion()) setN(0);
-  }, []);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    const obs = new IntersectionObserver(ents => {
-      ents.forEach(e => {
-        if (e.isIntersecting && !fired.current) {
-          fired.current = true;
-          const start = performance.now();
-          const tick = t => {
-            const p = Math.min(1, (t - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setN(Math.round(to * eased));
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      });
-    }, {
-      threshold: 0.4
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [to, duration]);
-  return /*#__PURE__*/React.createElement("span", {
-    ref: ref
-  }, n.toLocaleString(), suffix && /*#__PURE__*/React.createElement("span", {
-    className: "suffix"
-  }, suffix));
-}
-
 /* ----- Hero ------------------------------------------------------- */
 function Hero() {
   return /*#__PURE__*/React.createElement("section", {
@@ -287,9 +238,7 @@ function Hero() {
     className: "container"
   }, /*#__PURE__*/React.createElement("div", {
     className: "eyebrow"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "dot"
-  }), " Open to opportunities \xB7 Los Angeles \xB7 U.S. Citizen"), /*#__PURE__*/React.createElement("h1", null, "Senior engineer", /*#__PURE__*/React.createElement("br", null), "shipping reliable\xA0", /*#__PURE__*/React.createElement("span", {
+  }, "Open to opportunities \xB7 Los Angeles \xB7 U.S. Citizen"), /*#__PURE__*/React.createElement("h1", null, "Senior engineer", /*#__PURE__*/React.createElement("br", null), "shipping reliable\xA0", /*#__PURE__*/React.createElement("span", {
     className: "sr-only"
   }, window.ROTATOR.join(", ")), /*#__PURE__*/React.createElement(Rotator, {
     words: window.ROTATOR
@@ -314,28 +263,25 @@ function Hero() {
     className: "stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "stat-num"
-  }, /*#__PURE__*/React.createElement(Counter, {
-    to: 30,
-    suffix: "+ yrs"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, "30", /*#__PURE__*/React.createElement("span", {
+    className: "suffix"
+  }, "+ yrs")), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
   }, "Building reliable systems")), /*#__PURE__*/React.createElement("div", {
     className: "stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "stat-num"
-  }, /*#__PURE__*/React.createElement(Counter, {
-    to: 1000,
-    suffix: "+"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, "1,000", /*#__PURE__*/React.createElement("span", {
+    className: "suffix"
+  }, "+")), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
   }, "Server fleet (DirecTV)")), /*#__PURE__*/React.createElement("div", {
     className: "stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "stat-num"
-  }, /*#__PURE__*/React.createElement(Counter, {
-    to: 21,
-    suffix: "M"
-  })), /*#__PURE__*/React.createElement("div", {
+  }, "21", /*#__PURE__*/React.createElement("span", {
+    className: "suffix"
+  }, "M")), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
   }, "Subscribers served")), /*#__PURE__*/React.createElement("div", {
     className: "stat"
@@ -355,12 +301,10 @@ function About() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "01 \xB7 About"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "About"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
-  }, "Depth, judgment, and a long memory for what breaks."), /*#__PURE__*/React.createElement("p", {
-    className: "section-kicker"
-  }, "A senior engineer's bet on reliability \u2014 from solder joints to Kubernetes."))), /*#__PURE__*/React.createElement("div", {
+  }, "Depth, judgment, and a long memory for what breaks."))), /*#__PURE__*/React.createElement("div", {
     className: "about-grid"
   }, /*#__PURE__*/React.createElement("dl", {
     className: "about-meta"
@@ -382,12 +326,12 @@ function CareerArc() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "02 \xB7 Work"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "Work"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
   }, "Three decades, one arc."), /*#__PURE__*/React.createElement("p", {
     className: "section-kicker"
-  }, "Select a node to dive in. Each chapter built on the last \u2014 hardware \u2192 infrastructure \u2192 cloud \u2192 ML."))), /*#__PURE__*/React.createElement("div", {
+  }, "Select a year to see that job."))), /*#__PURE__*/React.createElement("div", {
     className: "arc"
   }, /*#__PURE__*/React.createElement("div", {
     className: "arc-track"
@@ -454,12 +398,10 @@ function Projects() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "03 \xB7 Projects"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "Projects"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
-  }, "Things I've shipped."), /*#__PURE__*/React.createElement("p", {
-    className: "section-kicker"
-  }, "Production infrastructure, recent ML work, and selected hardware. Filter by domain."))), /*#__PURE__*/React.createElement("div", {
+  }, "Things I've shipped."))), /*#__PURE__*/React.createElement("div", {
     className: "proj-toolbar"
   }, window.PROJECT_FILTERS.map(f => /*#__PURE__*/React.createElement("button", {
     key: f.id,
@@ -470,7 +412,7 @@ function Projects() {
     className: "count"
   }, counts[f.id] || 0)))), /*#__PURE__*/React.createElement("div", {
     className: "proj-grid"
-  }, window.PROJECTS.map((p, i) => {
+  }, window.PROJECTS.map(p => {
     const visible = filter === "all" || p.domains.includes(filter);
     return /*#__PURE__*/React.createElement("article", {
       key: p.id,
@@ -486,16 +428,7 @@ function Projects() {
       width: "140",
       height: "188",
       loading: "lazy"
-    })), /*#__PURE__*/React.createElement("div", {
-      className: "head"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "index"
-    }, p.index || String(i + 1).padStart(2, "0")), p.featured && /*#__PURE__*/React.createElement("span", {
-      className: "index",
-      style: {
-        color: "var(--accent)"
-      }
-    }, "FEATURED")), /*#__PURE__*/React.createElement("h3", null, p.title), /*#__PURE__*/React.createElement("p", {
+    })), /*#__PURE__*/React.createElement("h3", null, p.title), /*#__PURE__*/React.createElement("p", {
       className: "summary"
     }, p.summary), /*#__PURE__*/React.createElement("div", {
       className: "proj-tags"
@@ -524,12 +457,10 @@ function Skills() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "04 \xB7 Skills"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "Skills"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
-  }, "Range, with depth where it matters."), /*#__PURE__*/React.createElement("p", {
-    className: "section-kicker"
-  }, "Cloud-native primary today; deep hardware and reliability fundamentals underneath."))), /*#__PURE__*/React.createElement("div", {
+  }, "Range, with depth where it matters."))), /*#__PURE__*/React.createElement("div", {
     className: "skills-matrix"
   }, window.SKILLS.map(g => /*#__PURE__*/React.createElement("div", {
     className: "skill-cell",
@@ -558,12 +489,10 @@ function Education() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "05 \xB7 Education"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "Education"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
-  }, "Two masters. Two bachelors. Always learning."), /*#__PURE__*/React.createElement("p", {
-    className: "section-kicker"
-  }, "Formal education on the left; recent / ongoing programs on the right."))), /*#__PURE__*/React.createElement("div", {
+  }, "Two masters. Two bachelors. Always learning."))), /*#__PURE__*/React.createElement("div", {
     className: "edu-grid"
   }, /*#__PURE__*/React.createElement("div", {
     className: "edu-list"
@@ -664,8 +593,8 @@ function Contact() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "section-head"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "section-num"
-  }, "06 \xB7 Contact"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "section-label"
+  }, "Contact"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "section-title"
   }, "Let's build something reliable."))), /*#__PURE__*/React.createElement("div", {
     className: "contact-card"
@@ -695,15 +624,7 @@ function Contact() {
     size: 14
   }), " GitHub")), /*#__PURE__*/React.createElement("div", {
     className: "contact-meta"
-  }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
-    className: "k"
-  }, "LOC"), " Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
-    className: "k"
-  }, "CITZ"), " U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
-    className: "k"
-  }, "OPEN"), " To the right role"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
-    className: "k"
-  }, "CLR"), " Cleared-eligible")))));
+  }, /*#__PURE__*/React.createElement("span", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, "U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, "Cleared-eligible")))));
 }
 
 /* ----- Footer ---------------------------------------------------- */
@@ -712,7 +633,7 @@ function Footer() {
     className: "site-footer"
   }, /*#__PURE__*/React.createElement("div", {
     className: "container footer-inner"
-  }, /*#__PURE__*/React.createElement("div", null, "\xA9 ", new Date().getFullYear(), " Michael Altamirano"), /*#__PURE__*/React.createElement("div", null, "Last updated \xB7 ", window.BUILD_DATE), /*#__PURE__*/React.createElement("div", null, "Hosted on GitHub Pages")));
+  }, /*#__PURE__*/React.createElement("div", null, "\xA9 ", new Date().getFullYear(), " Michael Altamirano"), /*#__PURE__*/React.createElement("div", null, "Last updated \xB7 ", window.BUILD_DATE)));
 }
 Object.assign(window, {
   Topbar,

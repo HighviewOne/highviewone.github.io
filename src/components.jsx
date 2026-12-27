@@ -1,8 +1,5 @@
 /* global React, window */
-const { useState, useEffect, useRef, useMemo } = React;
-
-// useLayoutEffect in the browser; plain useEffect during build.js pre-rendering (no document).
-const useClientLayoutEffect = typeof document !== "undefined" ? React.useLayoutEffect : React.useEffect;
+const { useState, useEffect, useMemo } = React;
 
 const prefersReducedMotion = () =>
   window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -98,47 +95,12 @@ function Rotator({ words }) {
   return <span className="rotator" aria-hidden="true">{text || " "}</span>;
 }
 
-/* ----- Counter --------------------------------------------------- */
-function Counter({ to, suffix, duration = 1400 }) {
-  // Starts at the final value so the pre-rendered HTML (and no-JS visitors) show
-  // the real number; the client resets to 0 before first paint and counts up.
-  const [n, setN] = useState(to);
-  const ref = useRef(null);
-  const fired = useRef(false);
-  useClientLayoutEffect(() => {
-    if (!prefersReducedMotion()) setN(0);
-  }, []);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (prefersReducedMotion()) return;
-    const obs = new IntersectionObserver((ents) => {
-      ents.forEach((e) => {
-        if (e.isIntersecting && !fired.current) {
-          fired.current = true;
-          const start = performance.now();
-          const tick = (t) => {
-            const p = Math.min(1, (t - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setN(Math.round(to * eased));
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      });
-    }, { threshold: 0.4 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [to, duration]);
-  return <span ref={ref}>{n.toLocaleString()}{suffix && <span className="suffix">{suffix}</span>}</span>;
-}
-
 /* ----- Hero ------------------------------------------------------- */
 function Hero() {
   return (
     <section className="hero" id="top">
       <div className="container">
-        <div className="eyebrow"><span className="dot" /> Open to opportunities · Los Angeles · U.S. Citizen</div>
+        <div className="eyebrow">Open to opportunities · Los Angeles · U.S. Citizen</div>
         <h1>
           Senior engineer<br />
           shipping reliable&nbsp;<span className="sr-only">{window.ROTATOR.join(", ")}</span><Rotator words={window.ROTATOR} />
@@ -154,15 +116,15 @@ function Hero() {
         </div>
         <div className="stat-band">
           <div className="stat">
-            <div className="stat-num"><Counter to={30} suffix="+ yrs" /></div>
+            <div className="stat-num">30<span className="suffix">+ yrs</span></div>
             <div className="stat-label">Building reliable systems</div>
           </div>
           <div className="stat">
-            <div className="stat-num"><Counter to={1000} suffix="+" /></div>
+            <div className="stat-num">1,000<span className="suffix">+</span></div>
             <div className="stat-label">Server fleet (DirecTV)</div>
           </div>
           <div className="stat">
-            <div className="stat-num"><Counter to={21} suffix="M" /></div>
+            <div className="stat-num">21<span className="suffix">M</span></div>
             <div className="stat-label">Subscribers served</div>
           </div>
           <div className="stat">
@@ -181,10 +143,9 @@ function About() {
     <section id="about">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">01 · About</div>
+          <div className="section-label">About</div>
           <div>
             <h2 className="section-title">Depth, judgment, and a long memory for what breaks.</h2>
-            <p className="section-kicker">A senior engineer's bet on reliability — from solder joints to Kubernetes.</p>
           </div>
         </div>
         <div className="about-grid">
@@ -221,10 +182,10 @@ function CareerArc() {
     <section id="work">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">02 · Work</div>
+          <div className="section-label">Work</div>
           <div>
             <h2 className="section-title">Three decades, one arc.</h2>
-            <p className="section-kicker">Select a node to dive in. Each chapter built on the last — hardware → infrastructure → cloud → ML.</p>
+            <p className="section-kicker">Select a year to see that job.</p>
           </div>
         </div>
         <div className="arc">
@@ -279,10 +240,9 @@ function Projects() {
     <section id="projects">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">03 · Projects</div>
+          <div className="section-label">Projects</div>
           <div>
             <h2 className="section-title">Things I've shipped.</h2>
-            <p className="section-kicker">Production infrastructure, recent ML work, and selected hardware. Filter by domain.</p>
           </div>
         </div>
         <div className="proj-toolbar">
@@ -296,7 +256,7 @@ function Projects() {
           ))}
         </div>
         <div className="proj-grid">
-          {window.PROJECTS.map((p, i) => {
+          {window.PROJECTS.map((p) => {
             const visible = filter === "all" || p.domains.includes(filter);
             return (
               <article key={p.id} className={"proj-card" + (p.featured ? " featured" : "") + (p.image ? " has-image" : "") + (visible ? "" : " hidden")}>
@@ -305,10 +265,6 @@ function Projects() {
                     <img src={p.image.thumb} alt={p.image.alt} width="140" height="188" loading="lazy" />
                   </a>
                 )}
-                <div className="head">
-                  <span className="index">{p.index || String(i + 1).padStart(2, "0")}</span>
-                  {p.featured && <span className="index" style={{ color: "var(--accent)" }}>FEATURED</span>}
-                </div>
                 <h3>{p.title}</h3>
                 <p className="summary">{p.summary}</p>
                 <div className="proj-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
@@ -336,10 +292,9 @@ function Skills() {
     <section id="skills">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">04 · Skills</div>
+          <div className="section-label">Skills</div>
           <div>
             <h2 className="section-title">Range, with depth where it matters.</h2>
-            <p className="section-kicker">Cloud-native primary today; deep hardware and reliability fundamentals underneath.</p>
           </div>
         </div>
         <div className="skills-matrix">
@@ -366,10 +321,9 @@ function Education() {
     <section id="education">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">05 · Education</div>
+          <div className="section-label">Education</div>
           <div>
             <h2 className="section-title">Two masters. Two bachelors. Always learning.</h2>
-            <p className="section-kicker">Formal education on the left; recent / ongoing programs on the right.</p>
           </div>
         </div>
         <div className="edu-grid">
@@ -454,7 +408,7 @@ function Contact() {
     <section id="contact">
       <div className="container">
         <div className="section-head">
-          <div className="section-num">06 · Contact</div>
+          <div className="section-label">Contact</div>
           <div>
             <h2 className="section-title">Let's build something reliable.</h2>
           </div>
@@ -474,10 +428,9 @@ function Contact() {
             </a>
           </div>
           <div className="contact-meta">
-            <span><span className="k">LOC</span> Los Angeles, CA</span>
-            <span><span className="k">CITZ</span> U.S. Citizen</span>
-            <span><span className="k">OPEN</span> To the right role</span>
-            <span><span className="k">CLR</span> Cleared-eligible</span>
+            <span>Los Angeles, CA</span>
+            <span>U.S. Citizen</span>
+            <span>Cleared-eligible</span>
           </div>
         </div>
       </div>
@@ -492,7 +445,6 @@ function Footer() {
       <div className="container footer-inner">
         <div>© {new Date().getFullYear()} Michael Altamirano</div>
         <div>Last updated · {window.BUILD_DATE}</div>
-        <div>Hosted on GitHub Pages</div>
       </div>
     </footer>
   );
