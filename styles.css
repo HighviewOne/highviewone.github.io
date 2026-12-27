@@ -467,7 +467,7 @@ section {
   color: var(--ink-2); font-size: 14px;
 }
 .arc-detail-body li::before {
-  content: "—"; position: absolute; left: 0; color: var(--ink-4);
+  content: "•"; position: absolute; left: 0; color: var(--ink-4);
 }
 
 /* ----- Projects -------------------------------------------------- */
