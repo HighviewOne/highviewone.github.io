@@ -242,7 +242,7 @@ function Hero() {
     className: "eyebrow"
   }, "Open to opportunities \xB7 Los Angeles \xB7 U.S. Citizen"), /*#__PURE__*/React.createElement("h1", null, "Senior engineer", /*#__PURE__*/React.createElement("br", null), "shipping reliable\xA0", /*#__PURE__*/React.createElement("span", {
     className: "sr-only"
-  }, window.ROTATOR.join(", ")), /*#__PURE__*/React.createElement(Rotator, {
+  }, window.ROTATOR[0]), /*#__PURE__*/React.createElement(Rotator, {
     words: window.ROTATOR
   })), /*#__PURE__*/React.createElement("p", {
     className: "hero-lede"
@@ -251,8 +251,7 @@ function Hero() {
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn-primary",
     href: "assets/documents/Michael_Altamirano_Resume.pdf",
-    target: "_blank",
-    rel: "noopener noreferrer"
+    download: true
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "download",
     size: 14
@@ -291,7 +290,7 @@ function Hero() {
     className: "stat-num"
   }, "FAA"), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
-  }, "NAS modernization \xB7 current")))));
+  }, "Airspace modernization \xB7 current")))));
 }
 
 /* ----- About ----------------------------------------------------- */
@@ -319,7 +318,7 @@ function About() {
 
 /* ----- Career arc ------------------------------------------------- */
 function CareerArc() {
-  const [active, setActive] = useState("directv");
+  const [active, setActive] = useState("leidos");
   return /*#__PURE__*/React.createElement("section", {
     id: "work"
   }, /*#__PURE__*/React.createElement("div", {
@@ -512,7 +511,10 @@ function Education() {
       href: e.href,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, content) : /*#__PURE__*/React.createElement("div", {
+    }, content, /*#__PURE__*/React.createElement(Icon, {
+      name: "arrow",
+      size: 14
+    })) : /*#__PURE__*/React.createElement("div", {
       className: "edu-row",
       key: e.deg + e.yr
     }, content);
@@ -532,7 +534,10 @@ function Education() {
       href: e.href,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, content) : /*#__PURE__*/React.createElement("div", {
+    }, content, /*#__PURE__*/React.createElement(Icon, {
+      name: "arrow",
+      size: 14
+    })) : /*#__PURE__*/React.createElement("div", {
       className: "edu-row",
       key: e.deg
     }, content);
@@ -549,7 +554,7 @@ function Education() {
       className: "cert-thumb"
     }, c.img ? /*#__PURE__*/React.createElement("img", {
       src: c.img,
-      alt: c.label,
+      alt: "",
       loading: "lazy"
     }) : /*#__PURE__*/React.createElement("div", {
       className: "cert-pdf"
