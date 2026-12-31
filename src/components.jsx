@@ -432,7 +432,7 @@ function Contact() {
           <div className="contact-meta">
             <span>Los Angeles, CA</span>
             <span>U.S. Citizen</span>
-            <span>Cleared-eligible</span>
+            <span>Public Trust (FAA)</span>
           </div>
         </div>
       </div>
