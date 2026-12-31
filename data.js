@@ -28,11 +28,11 @@ const ARC_NODES = [{
   short: "DirecTV",
   company: "DirecTV (AT&T)",
   role: "STB Hardware → SRE",
-  span: "2012 – 2025 · 13 yrs",
+  span: "2012 – 2025 · 12+ yrs",
   loc: "El Segundo, CA",
-  headline: "Ran the infrastructure delivering VOD & streaming to 21M subscribers.",
+  headline: "Ran the 1,000-server fleet behind VOD & streaming.",
   summary: "Started in STB hardware, moved up through Application Engineering, Production Engineering, and finally SRE, where I owned a 1,000+ server fleet.",
-  bullets: ["Managed 1,000+ server fleet for VOD and Streaming services", "Cloud migration: AWS, Docker, Kubernetes", "Built Bash/Python automation reducing downtime via metric-driven response", "Led encryption & smart-card upgrades for 21M subscribers (AT&T merger)", "ActiveMQ queuing for scale; performance auto-remediation"]
+  bullets: ["Managed 1,000+ servers for VOD and Streaming, a mix of physical and virtual (VMware)", "Moved on-premises services to the cloud: AWS, Docker, Kubernetes", "Built Bash/Python automation reducing downtime via metric-driven response", "Led encryption & smart-card upgrades; ran set-top box transactions for 21M subscribers (2013 – 2015)", "ActiveMQ queuing for scale; performance auto-remediation"]
 }, {
   id: "leidos",
   year: "2025",
@@ -60,7 +60,7 @@ const PROJECTS = [{
   id: "directv-fleet",
   featured: true,
   title: "1,000-server VOD & Streaming fleet",
-  summary: "At DirecTV, owned the operational infrastructure that delivered Video on Demand and streaming to 21M+ subscribers. Built Bash/Python automation, migrated workloads to AWS / Docker / Kubernetes, and used ActiveMQ queuing to scale ingest. Auto-remediation against performance metrics measurably reduced downtime.",
+  summary: "At DirecTV, owned the operational infrastructure that delivered Video on Demand and streaming. Built Bash/Python automation, migrated workloads to AWS / Docker / Kubernetes, and used ActiveMQ queuing to scale ingest. Auto-remediation against performance metrics reduced downtime.",
   tags: ["AWS", "Kubernetes", "Docker", "Python", "ActiveMQ", "SRE"],
   domains: ["cloud", "sre"],
   links: [{
@@ -141,16 +141,6 @@ const PROJECTS = [{
     label: "Full report (PDF)",
     href: "assets/projects/solar-panel-charging-circuit-report.pdf"
   }]
-}, {
-  id: "admedia",
-  title: "AdMedia, LLC: Capstone Business Plan",
-  summary: "MBA capstone, written by a team of three: full business plan for a video-display advertising network deployed at Sonic Drive-In franchises. Marketing, financial projections, operations, rollout. Keller GM600.",
-  tags: ["Business Plan", "Strategy", "MBA"],
-  domains: ["other"],
-  links: [{
-    label: "Business plan (PDF)",
-    href: "assets/projects/admedia-business-plan.pdf"
-  }]
 }];
 const PROJECT_FILTERS = [{
   id: "all",
@@ -164,9 +154,6 @@ const PROJECT_FILTERS = [{
 }, {
   id: "hw",
   label: "Hardware"
-}, {
-  id: "other",
-  label: "Business"
 }];
 const SKILLS = [{
   title: "Cloud & Infrastructure",
@@ -236,7 +223,7 @@ const SKILLS = [{
     level: "Working"
   }, {
     name: "FastAPI",
-    level: "Production"
+    level: "Working"
   }, {
     name: "MLOps (Docker/K8s for ML)",
     level: "Working"
@@ -270,7 +257,7 @@ const SKILLS = [{
     name: "ISO 9001",
     level: "Working"
   }, {
-    name: "FAA / DoD-adjacent process",
+    name: "FAA process",
     level: "Active"
   }]
 }];
@@ -280,7 +267,7 @@ const EDUCATION = [{
   school: "California State University, Long Beach",
   href: "assets/degrees/CSULB_MasterOfScienceInElectricalEngineering.pdf"
 }, {
-  yr: "2011",
+  yr: "2010",
   deg: "M.B.A.",
   school: "Keller Graduate School of Management",
   href: "assets/degrees/KellerMasterOfBusinessAdministration.pdf"

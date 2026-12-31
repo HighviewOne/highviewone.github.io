@@ -242,17 +242,16 @@ function Hero() {
     className: "eyebrow"
   }, "Open to opportunities \xB7 Los Angeles \xB7 U.S. Citizen"), /*#__PURE__*/React.createElement("h1", null, "Senior engineer", /*#__PURE__*/React.createElement("br", null), "shipping reliable\xA0", /*#__PURE__*/React.createElement("span", {
     className: "sr-only"
-  }, window.ROTATOR.join(", ")), /*#__PURE__*/React.createElement(Rotator, {
+  }, window.ROTATOR[0]), /*#__PURE__*/React.createElement(Rotator, {
     words: window.ROTATOR
   })), /*#__PURE__*/React.createElement("p", {
     className: "hero-lede"
-  }, "30+ years building things that don't fall over, from ", /*#__PURE__*/React.createElement("strong", null, "NASA's Deep Space Network"), " to a ", /*#__PURE__*/React.createElement("strong", null, "1,000-server fleet at DirecTV"), " serving 21M subscribers, to ", /*#__PURE__*/React.createElement("strong", null, "FAA airspace modernization"), " today. Now closing the loop with cloud-native and ML-aware infrastructure."), /*#__PURE__*/React.createElement("div", {
+  }, "30+ years building things that don't fall over, from ", /*#__PURE__*/React.createElement("strong", null, "NASA's Deep Space Network"), " to a ", /*#__PURE__*/React.createElement("strong", null, "1,000-server fleet at DirecTV"), ", to ", /*#__PURE__*/React.createElement("strong", null, "FAA airspace modernization"), " today. Now closing the loop with cloud-native and ML-aware infrastructure."), /*#__PURE__*/React.createElement("div", {
     className: "hero-actions"
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn-primary",
     href: "assets/documents/Michael_Altamirano_Resume.pdf",
-    target: "_blank",
-    rel: "noopener noreferrer"
+    download: true
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "download",
     size: 14
@@ -285,13 +284,13 @@ function Hero() {
     className: "suffix"
   }, "M")), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
-  }, "Subscribers served")), /*#__PURE__*/React.createElement("div", {
+  }, "Set-top box subscribers (DirecTV)")), /*#__PURE__*/React.createElement("div", {
     className: "stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "stat-num"
   }, "FAA"), /*#__PURE__*/React.createElement("div", {
     className: "stat-label"
-  }, "NAS modernization \xB7 current")))));
+  }, "Airspace modernization \xB7 current")))));
 }
 
 /* ----- About ----------------------------------------------------- */
@@ -312,14 +311,14 @@ function About() {
     className: "about-meta"
   }, /*#__PURE__*/React.createElement("dt", null, "Based"), /*#__PURE__*/React.createElement("dd", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("dt", null, "Status"), /*#__PURE__*/React.createElement("dd", null, "U.S. Citizen \xB7 Open to opportunities"), /*#__PURE__*/React.createElement("dt", null, "Currently"), /*#__PURE__*/React.createElement("dd", null, "Electronics Engineer, Leidos (FAA)"), /*#__PURE__*/React.createElement("dt", null, "Focus"), /*#__PURE__*/React.createElement("dd", null, "SRE \xB7 Platforms \xB7 ML systems")), /*#__PURE__*/React.createElement("div", {
     className: "about-prose"
-  }, /*#__PURE__*/React.createElement("p", null, "I'm a Systems / Reliability Engineer with 30+ years of experience and the kind of background that's hard to manufacture. I started on NASA's Deep Space Network, spent 12 years validating power semiconductors at International Rectifier / Infineon, then 13 years at DirecTV running infrastructure for 21M subscribers."), /*#__PURE__*/React.createElement("p", null, "Today, I'm at Leidos supporting ", /*#__PURE__*/React.createElement("strong", null, "FAA National Airspace System modernization"), ". I design system integration packages for NEXCOM Radios, Air-to-Ground Protocol Converters, and Airport Cable Loop infrastructure across the Western Service Area."), /*#__PURE__*/React.createElement("p", null, "Across all of it, the through-line is the same: rigorous testing, a healthy fear of single points of failure, and clean handoffs to whoever runs it next. I bring depth where the system is unforgiving, and I'm actively extending that depth into modern data and ML platforms."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "I'm a Systems / Reliability Engineer with 30+ years of experience and the kind of background that's hard to manufacture. I started on NASA's Deep Space Network, spent 12 years validating power semiconductors at International Rectifier / Infineon, then 12+ years at DirecTV, the last eight running a 1,000-server fleet for VOD and streaming."), /*#__PURE__*/React.createElement("p", null, "Today, I'm at Leidos supporting ", /*#__PURE__*/React.createElement("strong", null, "FAA National Airspace System modernization"), ". I design system integration packages for NEXCOM Radios, Air-to-Ground Protocol Converters, and Airport Cable Loop infrastructure across the Western Service Area."), /*#__PURE__*/React.createElement("p", null, "Across all of it, the through-line is the same: rigorous testing, a healthy fear of single points of failure, and clean handoffs to whoever runs it next. I bring depth where the system is unforgiving, and I'm actively extending that depth into modern data and ML platforms."), /*#__PURE__*/React.createElement("div", {
     className: "now-card"
   }, /*#__PURE__*/React.createElement("h3", null, "Currently building"), /*#__PURE__*/React.createElement("ul", null, /*#__PURE__*/React.createElement("li", null, "FAA NAS modernization at Leidos: NEXCOM radios, A/G protocol converters, cable loops"), /*#__PURE__*/React.createElement("li", null, "SoCal NOD Tracker: daily foreclosure-filing pipeline on GCP (BigQuery, dbt, Terraform)"), /*#__PURE__*/React.createElement("li", null, "Peer reviewer for ML Zoomcamp 2025 & AI Dev Tools Zoomcamp 2025")))))));
 }
 
 /* ----- Career arc ------------------------------------------------- */
 function CareerArc() {
-  const [active, setActive] = useState("directv");
+  const [active, setActive] = useState("leidos");
   return /*#__PURE__*/React.createElement("section", {
     id: "work"
   }, /*#__PURE__*/React.createElement("div", {
@@ -512,7 +511,10 @@ function Education() {
       href: e.href,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, content) : /*#__PURE__*/React.createElement("div", {
+    }, content, /*#__PURE__*/React.createElement(Icon, {
+      name: "arrow",
+      size: 14
+    })) : /*#__PURE__*/React.createElement("div", {
       className: "edu-row",
       key: e.deg + e.yr
     }, content);
@@ -532,7 +534,10 @@ function Education() {
       href: e.href,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, content) : /*#__PURE__*/React.createElement("div", {
+    }, content, /*#__PURE__*/React.createElement(Icon, {
+      name: "arrow",
+      size: 14
+    })) : /*#__PURE__*/React.createElement("div", {
       className: "edu-row",
       key: e.deg
     }, content);
@@ -549,7 +554,7 @@ function Education() {
       className: "cert-thumb"
     }, c.img ? /*#__PURE__*/React.createElement("img", {
       src: c.img,
-      alt: c.label,
+      alt: "",
       loading: "lazy"
     }) : /*#__PURE__*/React.createElement("div", {
       className: "cert-pdf"
@@ -626,7 +631,7 @@ function Contact() {
     size: 14
   }), " GitHub")), /*#__PURE__*/React.createElement("div", {
     className: "contact-meta"
-  }, /*#__PURE__*/React.createElement("span", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, "U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, "Cleared-eligible")))));
+  }, /*#__PURE__*/React.createElement("span", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, "U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, "Public Trust (FAA)")))));
 }
 
 /* ----- Footer ---------------------------------------------------- */
