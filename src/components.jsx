@@ -193,7 +193,7 @@ function CareerArc() {
             <div className="arc-line" />
             {window.ARC_NODES.map((n) => (
               <button key={n.id} type="button" className={"arc-node" + (active === n.id ? " active" : "")}
-                aria-pressed={active === n.id} aria-label={`${n.year} · ${n.short}`}
+                aria-pressed={active === n.id}
                 onClick={() => setActive(n.id)}>
                 <span className="arc-year">{n.year}</span>
                 <span className="arc-dot" />
@@ -443,7 +443,8 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <div>© {new Date().getFullYear()} Michael Altamirano</div>
+        {/* Year comes from the build, not the visitor's clock: a mismatch with the pre-rendered HTML breaks hydration. */}
+        <div>© {window.BUILD_DATE.split(" ").pop()} Michael Altamirano</div>
         <div>Last updated · {window.BUILD_DATE}</div>
       </div>
     </footer>

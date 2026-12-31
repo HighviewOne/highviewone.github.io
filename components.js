@@ -342,7 +342,6 @@ function CareerArc() {
     type: "button",
     className: "arc-node" + (active === n.id ? " active" : ""),
     "aria-pressed": active === n.id,
-    "aria-label": `${n.year} · ${n.short}`,
     onClick: () => setActive(n.id)
   }, /*#__PURE__*/React.createElement("span", {
     className: "arc-year"
@@ -633,7 +632,7 @@ function Footer() {
     className: "site-footer"
   }, /*#__PURE__*/React.createElement("div", {
     className: "container footer-inner"
-  }, /*#__PURE__*/React.createElement("div", null, "\xA9 ", new Date().getFullYear(), " Michael Altamirano"), /*#__PURE__*/React.createElement("div", null, "Last updated \xB7 ", window.BUILD_DATE)));
+  }, /*#__PURE__*/React.createElement("div", null, "\xA9 ", window.BUILD_DATE.split(" ").pop(), " Michael Altamirano"), /*#__PURE__*/React.createElement("div", null, "Last updated \xB7 ", window.BUILD_DATE)));
 }
 Object.assign(window, {
   Topbar,
