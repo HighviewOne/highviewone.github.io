@@ -649,6 +649,8 @@ section {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
+a.edu-row { grid-template-columns: 60px 1fr 14px; }
+a.edu-row svg { color: var(--accent); align-self: center; }
 .edu-row:last-child { border-bottom: 0; }
 .edu-row .yr { font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 2px; }
 .edu-row .deg { font-weight: 500; color: var(--ink-1); margin-bottom: 2px; font-size: 15px; }

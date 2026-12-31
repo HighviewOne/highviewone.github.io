@@ -103,13 +103,13 @@ function Hero() {
         <div className="eyebrow">Open to opportunities · Los Angeles · U.S. Citizen</div>
         <h1>
           Senior engineer<br />
-          shipping reliable&nbsp;<span className="sr-only">{window.ROTATOR.join(", ")}</span><Rotator words={window.ROTATOR} />
+          shipping reliable&nbsp;<span className="sr-only">{window.ROTATOR[0]}</span><Rotator words={window.ROTATOR} />
         </h1>
         <p className="hero-lede">
           30+ years building things that don't fall over, from <strong>NASA's Deep Space Network</strong> to a <strong>1,000-server fleet at DirecTV</strong> serving 21M subscribers, to <strong>FAA airspace modernization</strong> today. Now closing the loop with cloud-native and ML-aware infrastructure.
         </p>
         <div className="hero-actions">
-          <a className="btn-primary" href="assets/documents/Michael_Altamirano_Resume.pdf" target="_blank" rel="noopener noreferrer">
+          <a className="btn-primary" href="assets/documents/Michael_Altamirano_Resume.pdf" download>
             <Icon name="download" size={14} /> Download Resume
           </a>
           <a className="btn-ghost" href="#contact">Get in touch</a>
@@ -129,7 +129,7 @@ function Hero() {
           </div>
           <div className="stat">
             <div className="stat-num">FAA</div>
-            <div className="stat-label">NAS modernization · current</div>
+            <div className="stat-label">Airspace modernization · current</div>
           </div>
         </div>
       </div>
@@ -176,7 +176,7 @@ function About() {
 
 /* ----- Career arc ------------------------------------------------- */
 function CareerArc() {
-  const [active, setActive] = useState("directv");
+  const [active, setActive] = useState("leidos");
   return (
     <section id="work">
       <div className="container">
@@ -341,7 +341,7 @@ function Education() {
                 </>
               );
               return e.href ? (
-                <a className="edu-row" key={e.deg + e.yr} href={e.href} target="_blank" rel="noopener noreferrer">{content}</a>
+                <a className="edu-row" key={e.deg + e.yr} href={e.href} target="_blank" rel="noopener noreferrer">{content}<Icon name="arrow" size={14} /></a>
               ) : (
                 <div className="edu-row" key={e.deg + e.yr}>{content}</div>
               );
@@ -359,7 +359,7 @@ function Education() {
                 </>
               );
               return e.href ? (
-                <a className="edu-row" key={e.deg} href={e.href} target="_blank" rel="noopener noreferrer">{content}</a>
+                <a className="edu-row" key={e.deg} href={e.href} target="_blank" rel="noopener noreferrer">{content}<Icon name="arrow" size={14} /></a>
               ) : (
                 <div className="edu-row" key={e.deg}>{content}</div>
               );
@@ -374,7 +374,7 @@ function Education() {
               const inner = (
                 <>
                   <div className="cert-thumb">
-                    {c.img ? <img src={c.img} alt={c.label} loading="lazy" /> : <div className="cert-pdf">PDF</div>}
+                    {c.img ? <img src={c.img} alt="" loading="lazy" /> : <div className="cert-pdf">PDF</div>}
                   </div>
                   <div className="label">{c.label}</div>
                 </>
