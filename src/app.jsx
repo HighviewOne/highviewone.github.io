@@ -1,7 +1,7 @@
 /* global React, ReactDOM, window */
 
 function App() {
-  const [active, setActive] = React.useState("about");
+  const [active, setActive] = React.useState("top");
 
   React.useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
@@ -16,14 +16,17 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <window.Topbar active={active} />
-      <window.Hero />
-      <window.About />
-      <window.CareerArc />
-      <window.Projects />
-      <window.Skills />
-      <window.Education />
-      <window.Contact />
+      <main id="main" tabIndex={-1}>
+        <window.Hero />
+        <window.About />
+        <window.CareerArc />
+        <window.Projects />
+        <window.Skills />
+        <window.Education />
+        <window.Contact />
+      </main>
       <window.Footer />
     </>
   );

@@ -6,7 +6,7 @@ const prefersReducedMotion = () =>
 
 /* ----- Icons ----------------------------------------------------- */
 const Icon = ({ name, size = 16 }) => {
-  const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
+  const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false" };
   const map = {
     arrow: <svg {...common}><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>,
     download: <svg {...common}><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>,
@@ -177,7 +177,6 @@ function About() {
 /* ----- Career arc ------------------------------------------------- */
 function CareerArc() {
   const [active, setActive] = useState("directv");
-  const node = window.ARC_NODES.find((n) => n.id === active) || window.ARC_NODES[0];
   return (
     <section id="work">
       <div className="container">
@@ -203,7 +202,9 @@ function CareerArc() {
           </div>
           {/* Announce the newly selected chapter to screen readers. */}
           <div aria-live="polite">
-          <div className="arc-detail" key={node.id}>
+          {/* Every job is in the page; index.html's <noscript> style shows them all when JS is off. */}
+          {window.ARC_NODES.map((node) => (
+          <div className="arc-detail" key={node.id} hidden={node.id !== active}>
             <div className="arc-detail-meta">
               <div className="role">{node.role}</div>
               <div className="span">{node.span}</div>
@@ -218,6 +219,7 @@ function CareerArc() {
               </ul>
             </div>
           </div>
+          ))}
           </div>
         </div>
       </div>
@@ -247,7 +249,7 @@ function Projects() {
         </div>
         <div className="proj-toolbar">
           {window.PROJECT_FILTERS.map((f) => (
-            <button key={f.id}
+            <button key={f.id} type="button"
               className={"chip" + (filter === f.id ? " active" : "")}
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}>
