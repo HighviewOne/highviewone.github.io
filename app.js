@@ -1,7 +1,7 @@
 /* global React, ReactDOM, window */
 
 function App() {
-  const [active, setActive] = React.useState("about");
+  const [active, setActive] = React.useState("top");
   React.useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
     const obs = new IntersectionObserver(entries => {
@@ -14,9 +14,15 @@ function App() {
     sections.forEach(s => obs.observe(s));
     return () => obs.disconnect();
   }, []);
-  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(window.Topbar, {
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("a", {
+    className: "skip-link",
+    href: "#main"
+  }, "Skip to content"), /*#__PURE__*/React.createElement(window.Topbar, {
     active: active
-  }), /*#__PURE__*/React.createElement(window.Hero, null), /*#__PURE__*/React.createElement(window.About, null), /*#__PURE__*/React.createElement(window.CareerArc, null), /*#__PURE__*/React.createElement(window.Projects, null), /*#__PURE__*/React.createElement(window.Skills, null), /*#__PURE__*/React.createElement(window.Education, null), /*#__PURE__*/React.createElement(window.Contact, null), /*#__PURE__*/React.createElement(window.Footer, null));
+  }), /*#__PURE__*/React.createElement("main", {
+    id: "main",
+    tabIndex: -1
+  }, /*#__PURE__*/React.createElement(window.Hero, null), /*#__PURE__*/React.createElement(window.About, null), /*#__PURE__*/React.createElement(window.CareerArc, null), /*#__PURE__*/React.createElement(window.Projects, null), /*#__PURE__*/React.createElement(window.Skills, null), /*#__PURE__*/React.createElement(window.Education, null), /*#__PURE__*/React.createElement(window.Contact, null)), /*#__PURE__*/React.createElement(window.Footer, null));
 }
 window.App = App;
 

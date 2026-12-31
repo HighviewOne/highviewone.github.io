@@ -1,4 +1,5 @@
 const babel = require('@babel/core');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -38,15 +39,19 @@ const html = renderToString(React.createElement(sandbox.App));
 
 const indexPath = path.join(__dirname, 'index.html');
 const index = fs.readFileSync(indexPath, 'utf8');
-const rootRe = /<div id="root">[\s\S]*?<\/div>(?=\n<\/main>)/;
-if (!rootRe.test(index)) throw new Error('index.html: <div id="root">…</div> right before </main> not found');
-const newIndex = index.replace(rootRe, () => `<div id="root">${html}</div>`);
+const rootRe = /<div id="root">[\s\S]*?<\/div>(?=\n<\/div>\n\n<script)/;
+if (!rootRe.test(index)) throw new Error('index.html: <div id="root">…</div> right before the .shell </div> not found');
+// Add ?v=<content hash> to our CSS and JS so a deploy never pairs the new page with a cached old script.
+const hash = (f) => crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8);
+const newIndex = index.replace(rootRe, () => `<div id="root">${html}</div>`)
+  .replace(/(href|src)="(styles\.css|data\.js|components\.js|app\.js)(?:\?v=[0-9a-f]+)?"/g, (_, attr, f) => `${attr}="${f}?v=${hash(f)}"`);
 fs.writeFileSync(indexPath, newIndex);
 console.log(`pre-rendered App → index.html (${(html.length / 1024).toFixed(1)} KB)`);
 
 // 3. Stamp sitemap <lastmod> with today's date, but only when the page content changed.
 //    Ignore the footer's "Last updated · <Month YYYY>" so a new month alone doesn't count.
-const content = (s) => s.replace(/Last updated · [^<]*/, '');
+//    React puts a <!-- --> before the date, so match up to the closing </div>. The © year and ?v= hashes don't count either.
+const content = (s) => s.replace(/Last updated · [\s\S]*?<\/div>/, '').replace(/© [\s\S]*?Michael/, '').replace(/\?v=[0-9a-f]+/g, '');
 if (content(newIndex) !== content(index)) {
   const sitemapPath = path.join(__dirname, 'sitemap.xml');
   const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
