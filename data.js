@@ -32,7 +32,7 @@ const ARC_NODES = [{
   loc: "El Segundo, CA",
   headline: "Ran the 1,000-server fleet behind VOD & streaming.",
   summary: "Started in STB hardware, moved up through Application Engineering, Production Engineering, and finally SRE, where I owned a 1,000+ server fleet.",
-  bullets: ["Managed 1,000+ server fleet for VOD and Streaming services", "Cloud migration: AWS, Docker, Kubernetes", "Built Bash/Python automation reducing downtime via metric-driven response", "Led encryption & smart-card upgrades; ran set-top box transactions for 21M subscribers (2013 – 2015)", "ActiveMQ queuing for scale; performance auto-remediation"]
+  bullets: ["Managed 1,000+ servers for VOD and Streaming, a mix of physical and virtual (VMware)", "Moved on-premises services to the cloud: AWS, Docker, Kubernetes", "Built Bash/Python automation reducing downtime via metric-driven response", "Led encryption & smart-card upgrades; ran set-top box transactions for 21M subscribers (2013 – 2015)", "ActiveMQ queuing for scale; performance auto-remediation"]
 }, {
   id: "leidos",
   year: "2025",
@@ -60,7 +60,7 @@ const PROJECTS = [{
   id: "directv-fleet",
   featured: true,
   title: "1,000-server VOD & Streaming fleet",
-  summary: "At DirecTV, owned the operational infrastructure that delivered Video on Demand and streaming. Built Bash/Python automation, migrated workloads to AWS / Docker / Kubernetes, and used ActiveMQ queuing to scale ingest. Auto-remediation against performance metrics measurably reduced downtime.",
+  summary: "At DirecTV, owned the operational infrastructure that delivered Video on Demand and streaming. Built Bash/Python automation, migrated workloads to AWS / Docker / Kubernetes, and used ActiveMQ queuing to scale ingest. Auto-remediation against performance metrics reduced downtime.",
   tags: ["AWS", "Kubernetes", "Docker", "Python", "ActiveMQ", "SRE"],
   domains: ["cloud", "sre"],
   links: [{
@@ -267,7 +267,7 @@ const EDUCATION = [{
   school: "California State University, Long Beach",
   href: "assets/degrees/CSULB_MasterOfScienceInElectricalEngineering.pdf"
 }, {
-  yr: "2011",
+  yr: "2010",
   deg: "M.B.A.",
   school: "Keller Graduate School of Management",
   href: "assets/degrees/KellerMasterOfBusinessAdministration.pdf"

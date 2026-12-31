@@ -631,7 +631,7 @@ function Contact() {
     size: 14
   }), " GitHub")), /*#__PURE__*/React.createElement("div", {
     className: "contact-meta"
-  }, /*#__PURE__*/React.createElement("span", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, "U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, "Cleared-eligible")))));
+  }, /*#__PURE__*/React.createElement("span", null, "Los Angeles, CA"), /*#__PURE__*/React.createElement("span", null, "U.S. Citizen"), /*#__PURE__*/React.createElement("span", null, "Public Trust (FAA)")))));
 }
 
 /* ----- Footer ---------------------------------------------------- */
