@@ -19,7 +19,9 @@ const Icon = ({
     stroke: "currentColor",
     strokeWidth: 1.6,
     strokeLinecap: "round",
-    strokeLinejoin: "round"
+    strokeLinejoin: "round",
+    "aria-hidden": true,
+    focusable: "false"
   };
   const map = {
     arrow: /*#__PURE__*/React.createElement("svg", common, /*#__PURE__*/React.createElement("path", {
@@ -318,7 +320,6 @@ function About() {
 /* ----- Career arc ------------------------------------------------- */
 function CareerArc() {
   const [active, setActive] = useState("directv");
-  const node = window.ARC_NODES.find(n => n.id === active) || window.ARC_NODES[0];
   return /*#__PURE__*/React.createElement("section", {
     id: "work"
   }, /*#__PURE__*/React.createElement("div", {
@@ -351,9 +352,10 @@ function CareerArc() {
     className: "arc-name"
   }, n.short)))), /*#__PURE__*/React.createElement("div", {
     "aria-live": "polite"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, window.ARC_NODES.map(node => /*#__PURE__*/React.createElement("div", {
     className: "arc-detail",
-    key: node.id
+    key: node.id,
+    hidden: node.id !== active
   }, /*#__PURE__*/React.createElement("div", {
     className: "arc-detail-meta"
   }, /*#__PURE__*/React.createElement("div", {
@@ -374,7 +376,7 @@ function CareerArc() {
     }
   }, node.summary), /*#__PURE__*/React.createElement("ul", null, node.bullets.map((b, i) => /*#__PURE__*/React.createElement("li", {
     key: i
-  }, b)))))))));
+  }, b))))))))));
 }
 
 /* ----- Projects --------------------------------------------------- */
@@ -404,6 +406,7 @@ function Projects() {
     className: "proj-toolbar"
   }, window.PROJECT_FILTERS.map(f => /*#__PURE__*/React.createElement("button", {
     key: f.id,
+    type: "button",
     className: "chip" + (filter === f.id ? " active" : ""),
     "aria-pressed": filter === f.id,
     onClick: () => setFilter(f.id)

@@ -25,6 +25,7 @@ Almost all content lives in `src/data.jsx` (career timeline, projects, skills, e
 ```bash
 npm install     # first time only
 npm run build   # src/*.jsx → *.js, stamps the footer date, pre-renders the page into index.html,
+                # adds ?v=<hash> to the CSS/JS links so browsers never mix old and new files,
                 # and sets sitemap.xml <lastmod> to today if the page content changed
 ```
 

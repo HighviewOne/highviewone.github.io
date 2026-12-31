@@ -444,6 +444,8 @@ section {
   .arc-detail { grid-template-columns: 1fr; gap: 16px; padding: 20px 4px 4px; }
 }
 
+.arc-detail[hidden] { display: none; }
+
 .arc-detail-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
 .arc-detail-meta .role { color: var(--accent); margin-bottom: 6px; }
 .arc-detail-meta .span { color: var(--ink-2); }
@@ -786,6 +788,14 @@ a.edu-row:hover .deg { color: var(--accent); }
 .doc-link:hover { background: var(--bg-2); color: var(--ink-1); }
 .doc-link svg { color: var(--ink-4); flex-shrink: 0; }
 
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: 100;
+  padding: 10px 16px; border-radius: 8px;
+  background: var(--ink-1); color: var(--bg-0);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+#main:focus { outline: none; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

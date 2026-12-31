@@ -83,8 +83,8 @@ const PROJECTS = [{
 }, {
   id: "ml-registry",
   title: "ML Model Registry & Deployment Dashboard",
-  summary: "Full-stack tool for managing and deploying ML models. React + TypeScript frontend, FastAPI backend, deployed on Railway.",
-  tags: ["FastAPI", "React", "TypeScript", "Railway"],
+  summary: "Full-stack tool for managing and deploying ML models. React + TypeScript frontend, FastAPI backend.",
+  tags: ["FastAPI", "React", "TypeScript"],
   domains: ["ml", "cloud"],
   links: [{
     label: "GitHub",
@@ -105,9 +105,9 @@ const PROJECTS = [{
   }]
 }, {
   id: "transfer-learning",
-  title: "Transfer Learning for Vision",
-  summary: "Computer vision projects applying transfer learning to image classification and human activity recognition with state-of-the-art models.",
-  tags: ["Computer Vision", "TensorFlow", "Python"],
+  title: "Image and Activity Classification",
+  summary: "Two ML Zoomcamp 2025 capstones. One classifies 5 types of flowers with transfer learning on MobileNet V2 (88.3% validation accuracy). The other classifies 6 activities from phone motion sensor data. Logistic regression beat the neural networks there, at 95.49%.",
+  tags: ["Computer Vision", "Sensor Data", "TensorFlow", "Python"],
   domains: ["ml"],
   links: [{
     label: "Flower classification",
@@ -129,7 +129,7 @@ const PROJECTS = [{
 }, {
   id: "solar",
   title: "Solar Charging Circuit (40W)",
-  summary: "Designed and built a solar-powered charger: 40W PV panel feeding a Buck converter to safely charge a 6V 12Ah lead-acid battery. Schematic, simulation, build, and enclosure. CSULB EE458.",
+  summary: "Designed and built a solar-powered charger: 40W PV panel feeding a Buck converter to safely charge a 6V 12Ah lead-acid battery. Schematic, simulation, build, and enclosure. Built with a teammate for CSULB EE458, fall 2011.",
   tags: ["Power Electronics", "Hardware", "Circuit Design"],
   domains: ["hw"],
   image: {
@@ -144,7 +144,7 @@ const PROJECTS = [{
 }, {
   id: "admedia",
   title: "AdMedia, LLC: Capstone Business Plan",
-  summary: "MBA capstone: full business plan for a video-display advertising network deployed at Sonic Drive-In franchises. Marketing, financial projections, operations, rollout. Keller GM600.",
+  summary: "MBA capstone, written by a team of three: full business plan for a video-display advertising network deployed at Sonic Drive-In franchises. Marketing, financial projections, operations, rollout. Keller GM600.",
   tags: ["Business Plan", "Strategy", "MBA"],
   domains: ["other"],
   links: [{
