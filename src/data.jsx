@@ -121,7 +121,7 @@ const PROJECTS = [
     id: "ml-registry",
     title: "ML Model Registry & Deployment Dashboard",
     summary:
-      "Full-stack tool for managing and deploying ML models. React + TypeScript frontend, FastAPI backend.",
+      "Full-stack tool for registering ML models and tracking their versions and deployment status. React + TypeScript frontend, FastAPI backend.",
     tags: ["FastAPI", "React", "TypeScript"],
     domains: ["ml", "cloud"],
     links: [
