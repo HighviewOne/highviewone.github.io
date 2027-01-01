@@ -177,7 +177,6 @@ function About() {
               <ul>
                 <li>FAA NAS modernization at Leidos: NEXCOM radios, A/G protocol converters, cable loops</li>
                 <li>SoCal NOD Tracker: daily foreclosure-filing pipeline on GCP (BigQuery, dbt, Terraform)</li>
-                <li>Peer reviewer for ML Zoomcamp 2025 & AI Dev Tools Zoomcamp 2025</li>
               </ul>
             </div>
           </div>

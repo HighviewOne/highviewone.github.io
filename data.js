@@ -189,9 +189,6 @@ const SKILLS = [{
   }, {
     name: "Linux / UNIX",
     level: "Expert"
-  }, {
-    name: "CIS / STIG hardening",
-    level: "Production"
   }]
 }, {
   title: "Programming",
@@ -245,15 +242,9 @@ const SKILLS = [{
     level: "Production"
   }]
 }, {
-  title: "Security & Compliance",
+  title: "Quality & Compliance",
   icon: "sec",
   items: [{
-    name: "Vulnerability mgmt",
-    level: "Production"
-  }, {
-    name: "Nessus / Qualys",
-    level: "Production"
-  }, {
     name: "ISO 9001",
     level: "Working"
   }, {
