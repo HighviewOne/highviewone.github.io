@@ -208,7 +208,6 @@ const SKILLS = [
       { name: "Splunk / Prometheus / Grafana", level: "Production" },
       { name: "ActiveMQ", level: "Production" },
       { name: "Linux / UNIX", level: "Expert" },
-      { name: "CIS / STIG hardening", level: "Production" },
     ],
   },
   {
@@ -243,11 +242,9 @@ const SKILLS = [
     ],
   },
   {
-    title: "Security & Compliance",
+    title: "Quality & Compliance",
     icon: "sec",
     items: [
-      { name: "Vulnerability mgmt", level: "Production" },
-      { name: "Nessus / Qualys", level: "Production" },
       { name: "ISO 9001", level: "Working" },
       { name: "FAA process", level: "Active" },
     ],
