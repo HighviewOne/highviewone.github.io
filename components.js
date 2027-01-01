@@ -134,6 +134,20 @@ const Icon = ({
 function Topbar({
   active
 }) {
+  const navRef = React.useRef(null);
+  // On phones the menu scrolls sideways: keep the current section's link in view.
+  // Scrolls only the menu itself, so it can't interrupt the page's own scrolling.
+  React.useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const link = nav.querySelector("a.active");
+    const box = nav.getBoundingClientRect();
+    const left = link ? nav.scrollLeft + link.getBoundingClientRect().left - box.left - (box.width - link.offsetWidth) / 2 : 0;
+    nav.scrollTo({
+      left,
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+  }, [active]);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -161,7 +175,8 @@ function Topbar({
   }, "Michael Altamirano ", /*#__PURE__*/React.createElement("span", {
     className: "dim"
   }, "/ engineer"))), /*#__PURE__*/React.createElement("nav", {
-    className: "nav-links"
+    className: "nav-links",
+    ref: navRef
   }, links.map(([id, label]) => /*#__PURE__*/React.createElement("a", {
     key: id,
     href: `#${id}`,

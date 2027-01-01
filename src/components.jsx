@@ -26,6 +26,19 @@ const Icon = ({ name, size = 16 }) => {
 
 /* ----- Top bar --------------------------------------------------- */
 function Topbar({ active }) {
+  const navRef = React.useRef(null);
+  // On phones the menu scrolls sideways: keep the current section's link in view.
+  // Scrolls only the menu itself, so it can't interrupt the page's own scrolling.
+  React.useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    const link = nav.querySelector("a.active");
+    const box = nav.getBoundingClientRect();
+    const left = link
+      ? nav.scrollLeft + link.getBoundingClientRect().left - box.left - (box.width - link.offsetWidth) / 2
+      : 0;
+    nav.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [active]);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,7 +61,7 @@ function Topbar({ active }) {
           <div className="mono-mark">MA</div>
           <div className="brand-name">Michael Altamirano <span className="dim">/ engineer</span></div>
         </a>
-        <nav className="nav-links">
+        <nav className="nav-links" ref={navRef}>
           {links.map(([id, label]) => (
             <a key={id} href={`#${id}`} className={active === id ? "active" : ""} aria-current={active === id ? "true" : undefined}>{label}</a>
           ))}
