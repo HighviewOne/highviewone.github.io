@@ -157,7 +157,7 @@ function About() {
           </dl>
           <div className="about-prose">
             <p>I'm a Systems / Reliability Engineer with 30+ years of experience and the kind of background that's hard to manufacture. I started on NASA's Deep Space Network, spent 12 years validating power semiconductors at International Rectifier / Infineon, then 12+ years at DirecTV, the last eight running a 1,000-server fleet for VOD and streaming.</p>
-            <p>Today, I'm at Leidos supporting <strong>FAA National Airspace System modernization</strong>. I design system integration packages for NEXCOM Radios, Air-to-Ground Protocol Converters, and Airport Cable Loop infrastructure across the Western Service Area.</p>
+            <p>Today, I'm at Leidos supporting <strong>FAA National Airspace System modernization</strong>. I design system integration packages for FAA communications, radar automation, control and monitoring, and weather equipment across the Western Service Area. Current work includes NEXCOM Radios, Air-to-Ground Protocol Converters, and Airport Cable Loops.</p>
             <p>Across all of it, the through-line is the same: rigorous testing, a healthy fear of single points of failure, and clean handoffs to whoever runs it next. I bring depth where the system is unforgiving, and I'm actively extending that depth into modern data and ML platforms.</p>
             <div className="now-card">
               <h3>Currently building</h3>
@@ -184,7 +184,7 @@ function CareerArc() {
           <div className="section-label">Work</div>
           <div>
             <h2 className="section-title">Three decades, one arc.</h2>
-            <p className="section-kicker">Select a year to see that job.</p>
+            <p className="section-kicker">Select a year to see what I was doing.</p>
           </div>
         </div>
         <div className="arc">

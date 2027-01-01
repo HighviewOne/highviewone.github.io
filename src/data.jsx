@@ -75,7 +75,7 @@ const ARC_NODES = [
   {
     id: "ml",
     year: "2026",
-    short: "Active",
+    short: "Learning",
     company: "Continuous learning",
     role: "Data & ML Engineering",
     span: "2025 – ongoing",
